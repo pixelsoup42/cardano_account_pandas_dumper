@@ -220,8 +220,8 @@ def main():
                 message=(
                     f"Failed to read data from Demeter API: {api_exception}."
                     + (
-                        "\nMaybe create your own API key and endpoint at https://console.demeter.run/ and "
-                        + "specify them with the --demeter_api_key and --demeter_api_endpoint flags."
+                        "\nMaybe create your own API port at https://console.demeter.run/ and "
+                        + "specify it with the --demeter_api_key and --demeter_api_endpoint flags."
                     )
                     if int(api_exception.status_code) in PROJECT_KEY_ERROR_CODES
                     else ""
