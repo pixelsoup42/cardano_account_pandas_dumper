@@ -111,7 +111,7 @@ This tool comes with its own prepackaged API key that uses the Free plan, so it 
 It is likely to be overused and/or abused, so you're better off creating your own.
 
 To do that, in the "Ports" tab of the Demeter console, click on "New port", just add "Blockfrost" and click on "Create 1 port".
-Once your port is created, note its "Endpoint" and "API Key" and pass them as the value of `--demeter_endpoint` and `--demeter_api_key` respectively.
+Once your port is created, note its "Endpoint" and "API Key" and pass them as the value of `--demeter_api_endpoint` and `--demeter_api_key` respectively.
 
 If you use this tool seriously you're probably better off getting a paid plan.
 
