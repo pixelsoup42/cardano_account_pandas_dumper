@@ -230,7 +230,7 @@ def main():
         except (JSONDecodeError, OSError) as exception:
             parser.exit(
                 status=2,
-                message=(f"Failed to read data from blockfrost.io: {exception},"),
+                message=(f"Failed to read data from Demeter API: {exception},"),
             )
         if args.checkpoint_output:
             try:
