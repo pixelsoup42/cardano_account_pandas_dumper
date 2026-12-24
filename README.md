@@ -26,7 +26,7 @@ pipx install git+https://github.com/pixelsoup42/cardano_account_pandas_dumper
 Try to run `cardano_account_pandas_dumper -h`. If what you see doesn't start with
 
 ``` sh
-usage: cardano_account_pandas_dumper [-h] [--blockfrost_project_id [BLOCKFROST_PROJECT_ID]] [--checkpoint_output [CHECKPOINT_OUTPUT]] [--to_block TO_BLOCK]
+usage: cardano_account_pandas_dumper [-h] [--demeter_api_key [DEMETER_API_KEY]] [--checkpoint_output [CHECKPOINT_OUTPUT]] [--to_block TO_BLOCK]
                                      [--known_file [KNOWN_FILE]] [--from_checkpoint [FROM_CHECKPOINT]] [--xlsx_output XLSX_OUTPUT] [--csv_output CSV_OUTPUT]
                                      [--graph_output GRAPH_OUTPUT] [--graph_order {alpha,appearance}] [--matplotlib_rc MATPLOTLIB_RC] [--graph_width GRAPH_WIDTH]
                                      [--graph_height GRAPH_HEIGHT] [--width_ratio WIDTH_RATIO] [--detail_level DETAIL_LEVEL] [--unmute]
@@ -59,7 +59,7 @@ cardano_account_pandas_dumper  --xlsx_output report.xlsx <staking_address1> <sta
 
 You can then load `report.xlsx` in your favorite spreadsheet software (eg. Libreoffice Calc or Excel)
 
-If you get a [blockfrost.io](https://blockfrost.io) API error, or if execution is very slow, please see the `blockfrost_project_id` command line flag below.
+If you get a [demeter.run](https://demeter.run/) API error, or if execution is very slow, please see the `demeter_api_key` command line flag below.
 
 This basic usage just lists all transactions that affect the specified staking addresses, with the total of each owned asset at the end of the specified `to_block`.
 
@@ -102,10 +102,17 @@ You can use higher detail levels to break owned address down by staking or spend
 `-h`, `--help`
 :  show help message and exit
 
-`--blockfrost_project_id BLOCKFROST_PROJECT_ID`
-: Blockfrost API key, create your own at <https://blockfrost.io/dashboard>.
+`--demeter_endpoint DEMETER_ENDPOINT`
+: Demeter API endpoint, see below for details on creating it.
+
+`--demeter_api_key DEMETER_API_KEY`
+: Demeter API key, create your own at <https://console.demeter.run/>.
 This tool comes with its own prepackaged API key that uses the Free plan, so it will be rate limited and capped.
 It is likely to be overused and/or abused, so you're better off creating your own.
+
+To do that, in the "Ports" tab of the Demeter console, click on "New port", just add "Blockfrost" and click on "Create 1 port".
+Once your port is created, note its "Endpoint" and "API Key" and pass them as the value of `--demeter_endpoint` and `--demeter_api_key` respectively.
+
 If you use this tool seriously you're probably better off getting a paid plan.
 
 `--checkpoint_output CHECKPOINT_OUTPUT`
@@ -203,7 +210,7 @@ row 3-...:transaction input (positive) or output (negative) for each transaction
 
 * The first obvious possible improvement would be to replace the static `--known_file` that lists the known addresses, policies and scripts with a dynamic API.
 
-The [blockfrost.io](https://blockfrost.io) API already provides some metadata for assets, but AFAIK not for addresses, scripts and policies.
+The Demeter API already provides some metadata for assets, but AFAIK not for addresses, scripts and policies.
 
 The current list of addresses, scripts and policies was gleaned from external sources like [cardanoscan.io](https://cardanoscan.io) and [cexplorer.io](https://cexplorer.io).
 
@@ -221,7 +228,7 @@ Writing good tools takes time, effort and talent. If this tool is useful to you,
 
 (mention "Cardano Account Pandas Dumper" in the message).
 
-or purchasing one of our cool [PixelSoup NFTs](https://www.jpg.store/PixelSoup?tab=listings) !
+or purchasing one of our cool [PixelSoup NFTs](https://www.wayup.io/user/Pixelsoup/assets) !
 
 Donations and NFT purchases are both really appreciated, the advantage of an NFT purchase is that there is a nonzero probability of financial upside.
 

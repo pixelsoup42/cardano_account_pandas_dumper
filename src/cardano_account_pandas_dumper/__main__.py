@@ -1,4 +1,5 @@
-""" Main for Cardano Account Pandas Dumper. """
+"""Main for Cardano Account Pandas Dumper."""
+
 import argparse
 import os
 import pickle
@@ -32,10 +33,16 @@ def _create_arg_parser():
         action="store_true",
     )
     result.add_argument(
-        "--blockfrost_project_id",
+        "--demeter_api_key",
         nargs="?",
-        default="mainnetRlrNKtjWWp7VkzwRBrragNvtSsKyOeA4",
-        help="Blockfrost API key, create your own at https://blockfrost.io/dashboard.",
+        default="blockfrost1legmyfvgkvr4v72rlak",
+        help="Demeter API key, create your own at https://console.demeter.run/",
+    )
+    result.add_argument(
+        "--demeter_api_endpoint",
+        nargs="?",
+        default="https://cardano-mainnet.blockfrost-m1.dmtr.host/",
+        help="Demeter API endpoint, create your own at https://console.demeter.run/",
     )
     exclusive_group.add_argument(
         "--checkpoint_output",
@@ -197,7 +204,9 @@ def main():
             )
     else:
         try:
-            api_instance = BlockFrostApi(project_id=args.blockfrost_project_id)
+            api_instance = BlockFrostApi(
+                project_id=args.demeter_api_key, base_url=args.demeter_api_endpoint
+            )
             data_from_api = AccountData(
                 api=api_instance,
                 staking_addresses=staking_addresses_set,
@@ -208,10 +217,10 @@ def main():
             parser.exit(
                 status=2,
                 message=(
-                    f"Failed to read data from blockfrost.io: {api_exception}."
+                    f"Failed to read data from Demeter API: {api_exception}."
                     + (
-                        "\nMaybe create your own API key at https://blockfrost.io/dashboard and "
-                        + "specify it with the --blockfrost_project_id flag."
+                        "\nMaybe create your own API key and endpoint at https://console.demeter.run/ and "
+                        + "specify them with the --demeter_api_key and --demeter_api_endpoint flags."
                     )
                     if int(api_exception.status_code) in PROJECT_KEY_ERROR_CODES
                     else ""
