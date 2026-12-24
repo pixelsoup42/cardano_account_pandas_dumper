@@ -414,7 +414,7 @@ class AccountPandasDumper:
             .union(muted_assets)
             .difference(pinned_assets)
         )
-        balance.drop(assets_to_drop, axis=1, level=0, inplace=True)
+        balance.drop(assets_to_drop, axis=1, level=0, inplace=True, errors="ignore")
 
     def reward_transaction(
         self, reward: Tuple[str, blockfrost.utils.Namespace]
