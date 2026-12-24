@@ -102,7 +102,7 @@ You can use higher detail levels to break owned address down by staking or spend
 `-h`, `--help`
 :  show help message and exit
 
-`--demeter_endpoint DEMETER_ENDPOINT`
+`--demeter_api_endpoint DEMETER_API_ENDPOINT`
 : Demeter API endpoint, see below for details on creating it.
 
 `--demeter_api_key DEMETER_API_KEY`

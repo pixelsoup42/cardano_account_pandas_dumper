@@ -207,6 +207,7 @@ def main():
             api_instance = BlockFrostApi(
                 project_id=args.demeter_api_key, base_url=args.demeter_api_endpoint
             )
+            api_instance.api_version = None
             data_from_api = AccountData(
                 api=api_instance,
                 staking_addresses=staking_addresses_set,
